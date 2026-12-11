@@ -1,0 +1,6 @@
+# MutantShield (edición comunitaria / laboratorio)
+# El agente local de deception + trazabilidad usa la biblioteca estándar de Python 3.10+.
+# Estas dependencias cubren métricas de laboratorio y, opcionalmente, cifrado de evidencias.
+
+psutil>=5.9.0
+cryptography>=42.0.0

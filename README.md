@@ -1,4 +1,3 @@
-# MutantShield-SecurityTool
 # MutantShield
 
 **Defensa proactiva basada en *deception*, detección temprana y trazabilidad forense para entornos sensibles.**
@@ -6,6 +5,8 @@
 MutantShield es una herramienta de ciberseguridad desarrollada en Python enfocada en detectar y alertar sobre reconocimiento temprano, escaneo o actividad maliciosa antes de que un incidente escale. Está diseñada para ofrecer una capa de defensa ligera y observable, orientada a **PYMEs**, **profesionales independientes** y **usuarios con información sensible** que necesitan proteger sus equipos y datos sin asumir de entrada el peso ni los costos de las soluciones corporativas tradicionales.
 
 > **Estado actual del proyecto:** Prototipo avanzado técnicamente validado en laboratorio bajo la *release* **`2.16.2.2`**, con regresión aprobada (`252/252` pruebas), validación de *runtime*, C2 multi-tenant, trazabilidad forense, IRE (`LAB_VALIDATED`), CTI en modo *enrich-only* y prueba continua de estabilidad de `24.06 horas` (`0` *crashes* y `0` reinicios inesperados del agente). La distribución pública final, la firma de código productiva y el despliegue a gran escala corresponden a etapas posteriores de evolución e infraestructura.
+
+Este repositorio publica el **núcleo comunitario / de laboratorio** (honeyfiles, vigilancia local y timeline PRE/POST). El instalador Windows (~29 MB) **no** forma parte del árbol de Git: debe distribuirse por [GitHub Releases](https://github.com/sandropereiraros/MutantShield-SecurityTool/releases).
 
 ---
 
@@ -55,7 +56,59 @@ Por eso, ofrecer **MutantShield** de forma gratuita o accesible permite que PYME
 
 ## Instalación y ejecución (entorno de pruebas / código fuente)
 
-1. Clona el repositorio:
-   ```bash
-   git clone [https://github.com/Sandropereiraros/MutanShield-SecurityTool.git](https://github.com/Sandropereiraros/MutanShield-SecurityTool.git)
-   cd MutanShield-SecurityTool
+Requisitos: Python 3.10 o superior.
+
+```bash
+git clone https://github.com/sandropereiraros/MutantShield-SecurityTool.git
+cd MutantShield-SecurityTool
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# Linux / macOS:
+# source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e .
+```
+
+Comandos del agente de laboratorio (los señuelos se crean **solo** en `lab_workspace/`, no en Documentos):
+
+```bash
+python -m mutantshield version
+python -m mutantshield deploy
+python -m mutantshield watch
+python -m mutantshield status
+```
+
+Pruebas unitarias del núcleo comunitario:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Opcional: `MUTANTSHIELD_LAB_DIR` apunta al directorio de laboratorio (por defecto `./lab_workspace`). **No** subas `.env`, `.venv`, tokens ni instaladores.
+
+### Instalador Windows
+
+El binario `MutantShield-Setup-v2.16.2.2.exe` (~29 MB) debe publicarse con:
+
+```bash
+gh release create v2.16.2.2 MutantShield-Setup-v2.16.2.2.exe --title "MutantShield 2.16.2.2" --notes "Instalador de laboratorio 2.16.2.2"
+```
+
+No lo incluyas en commits normales de Git (límite práctico de GitHub y copias en OneDrive).
+
+---
+
+## Alcance de este repositorio
+
+| Incluido | No incluido en Git |
+| --- | --- |
+| Código Python de honeyfiles y timeline forense | Instalador `.exe` / ZIP de entrega |
+| `requirements.txt` y pruebas de laboratorio | `.env`, claves, certificados, `.venv` |
+| Documentación de producto y validación 2.16.2.2 | Stack C2 productivo, secretos de operación |
+
+---
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE).

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mutantshield"
+version = "2.16.2.2"
+description = "Deception, detección temprana y trazabilidad forense para PYMEs y entornos sensibles"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "psutil>=5.9.0",
+  "cryptography>=42.0.0",
+]
+
+[project.scripts]
+mutantshield = "mutantshield.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -221,3 +221,31 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# MutantShield — secretos, entornos y artefactos pesados
+.env
+.env.*
+.venv/
+venv/
+ENV/
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+secrets.json
+
+# Instaladores / paquetes de entrega (>25 MB): usar GitHub Releases, no Git
+*.exe
+*.msi
+*.zip
+*.7z
+*.iso
+*.bin
+dist/
+build/
+release/
+lab_workspace/
+data/
+*.sqlite3
