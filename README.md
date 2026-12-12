@@ -61,7 +61,12 @@ Un prototipo o una edición gratuita/comunitaria puede ejecutarse con recursos m
 Por eso, ofrecer **MutantShield** de forma gratuita o accesible permite que PYMEs y usuarios con información sensible cuenten con una base de protección sin barreras económicas iniciales, mientras el escalamiento empresarial completo depende de financiar la infraestructura y operación continua.
 
 ---
+## Comentarios, dudas y reportes
 
+Si pruebas MutantShield y encuentras algún fallo, duda o sugerencia, puedes dejar tu feedback directamente en la pestaña **Issues** de este repositorio.
+
+- **Reportes y consultas:** Abre un *Issue* describiendo qué estabas haciendo, el comportamiento observado y el entorno de prueba (sin incluir datos sensibles, claves ni información privada).
+---
 ## Instalación y ejecución (entorno de pruebas / código fuente)
 
 1. Clona el repositorio:
