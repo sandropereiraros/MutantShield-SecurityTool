@@ -6,8 +6,6 @@ MutantShield es una herramienta de ciberseguridad desarrollada en Python enfocad
 
 > **Estado actual del proyecto:** Prototipo avanzado técnicamente validado en laboratorio bajo la *release* **`2.16.2.2`**, con regresión aprobada (`252/252` pruebas), validación de *runtime*, C2 multi-tenant, trazabilidad forense, IRE (`LAB_VALIDATED`), CTI en modo *enrich-only* y prueba continua de estabilidad de `24.06 horas` (`0` *crashes* y `0` reinicios inesperados del agente). La distribución pública final, la firma de código productiva y el despliegue a gran escala corresponden a etapas posteriores de evolución e infraestructura.
 
-Este repositorio publica el **núcleo comunitario / de laboratorio** (honeyfiles, vigilancia local y timeline PRE/POST). El instalador Windows (~29 MB) **no** forma parte del árbol de Git: debe distribuirse por [GitHub Releases](https://github.com/sandropereiraros/MutantShield-SecurityTool/releases).
-
 ---
 
 ## ¿Qué problema soluciona?
@@ -23,11 +21,21 @@ Quienes administran información sensible —desde pequeñas y medianas empresas
 
 ## Capacidades y enfoque de arquitectura
 
-* **Deception y detección temprana:** Uso de elementos señuelo (*honeyfiles* y bóvedas señuelo) para detectar interacción no autorizada o intentos de acceso a información sensible con mayor señal y menor ruido.
-* **Resiliencia del agente y operación controlada:** Diseño orientado a mantener estabilidad, control de estados y operación consistente incluso ante intermitencias o desconexiones de red.
-* **Aislamiento multi-tenant y manejo de *outbox*:** Separación estricta entre *tenants* (sin fugas de datos ni ejecución cruzada) y cola con reintentos/recuperación para preservar la entrega de eventos.
-* **Evidencia forense y trazabilidad:** Registro de *timeline*, estados `PRE/POST` y reportes estructurados para auditar qué ocurrió y reconstruir el evento.
-* **IRE y CTI con controles de seguridad:** Motor de respuesta a incidentes (*Incident Response Engine*) validado en laboratorio manteniendo el modo seguro por defecto, e inteligencia de amenazas (*CTI*) operando en modo *enrich-only* (enriquecimiento de contexto sin bloqueos automáticos no autorizados).
+- **Deception y detección temprana:** Uso de elementos señuelo (*honeyfiles* y bóvedas señuelo) para detectar interacción no autorizada o intentos de acceso a información sensible con mayor señal y menor ruido.
+- **Resiliencia del agente y operación controlada:** Diseño orientado a mantener estabilidad, control de estados y operación consistente incluso ante intermitencias o desconexiones de red.
+- **Aislamiento multi-tenant y manejo de *outbox*:** Separación estricta entre *tenants* (sin fugas de datos ni ejecución cruzada) y cola con reintentos/recuperación para preservar la entrega de eventos.
+- **Evidencia forense y trazabilidad:** Registro de *timeline*, estados `PRE/POST` y reportes estructurados para auditar qué ocurrió y reconstruir el evento.
+- **IRE y CTI con controles de seguridad:** Motor de respuesta a incidentes (*Incident Response Engine*) validado en laboratorio manteniendo el modo seguro por defecto, e inteligencia de amenazas (*CTI*) operando en modo *enrich-only* (enriquecimiento de contexto sin bloqueos automáticos no autorizados).
+
+---
+
+## Privacidad y alcance de comunicación
+
+Si el canal de coordinación (C2) se reactiva en algún momento, la comunicación saliente del agente se limita estrictamente a **avisar que el servicio está activo y funcionando** (*heartbeat* / señal básica de disponibilidad).
+
+- **Solo señal de estado activo:** El objetivo de esa comunicación es únicamente confirmar que el agente sigue vivo/operativo cuando el C2 está habilitado.
+- **Sin envío de información del equipo ni del usuario:** MutantShield **no** recolecta, extrae ni envía información personal del usuario, archivos, credenciales, historial, documentos ni datos sensibles del equipo.
+- **Control local:** La operación y los registros locales permanecen bajo control del entorno donde se ejecuta la herramienta.
 
 ---
 
@@ -35,9 +43,9 @@ Quienes administran información sensible —desde pequeñas y medianas empresas
 
 En las validaciones de laboratorio previas a la suspensión de la infraestructura remota:
 
-* **Suite de regresiones:** `252/252` pruebas aprobadas (`0` fallos, `0` omitidas).
-* **Prueba de estabilidad continua (24 h):** `24.06 horas` de operación continua (`23/09/2026` a `24/09/2026`), sin *crashes* ni reinicios inesperados del agente, manteniendo consumo de memoria acotado (`RAM max: 86.66 MB`, `RAM p95: 85.81 MB`).
-* **Seguridad y aislamiento:** Sin fugas de datos ni ejecución *cross-tenant*, con *outbox* idempotente y sin fallas de entrega no recuperadas durante la ventana probada.
+- **Suite de regresiones:** `252/252` pruebas aprobadas (`0` fallos, `0` omitidas).
+- **Prueba de estabilidad continua (24 h):** `24.06 horas` de operación continua (`23/09/2026` a `24/09/2026`), sin *crashes* ni reinicios inesperados del agente, manteniendo consumo de memoria acotado (`RAM max: 86.66 MB`, `RAM p95: 85.81 MB`).
+- **Seguridad y aislamiento:** Sin fugas de datos ni ejecución *cross-tenant*, con *outbox* idempotente y sin fallas de entrega no recuperadas durante la ventana probada.
 
 ---
 
@@ -56,59 +64,7 @@ Por eso, ofrecer **MutantShield** de forma gratuita o accesible permite que PYME
 
 ## Instalación y ejecución (entorno de pruebas / código fuente)
 
-Requisitos: Python 3.10 o superior.
-
-```bash
-git clone https://github.com/sandropereiraros/MutantShield-SecurityTool.git
-cd MutantShield-SecurityTool
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# Linux / macOS:
-# source .venv/bin/activate
-pip install -r requirements.txt
-pip install -e .
-```
-
-Comandos del agente de laboratorio (los señuelos se crean **solo** en `lab_workspace/`, no en Documentos):
-
-```bash
-python -m mutantshield version
-python -m mutantshield deploy
-python -m mutantshield watch
-python -m mutantshield status
-```
-
-Pruebas unitarias del núcleo comunitario:
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-Opcional: `MUTANTSHIELD_LAB_DIR` apunta al directorio de laboratorio (por defecto `./lab_workspace`). **No** subas `.env`, `.venv`, tokens ni instaladores.
-
-### Instalador Windows
-
-El binario `MutantShield-Setup-v2.16.2.2.exe` (~29 MB) debe publicarse con:
-
-```bash
-gh release create v2.16.2.2 MutantShield-Setup-v2.16.2.2.exe --title "MutantShield 2.16.2.2" --notes "Instalador de laboratorio 2.16.2.2"
-```
-
-No lo incluyas en commits normales de Git (límite práctico de GitHub y copias en OneDrive).
-
----
-
-## Alcance de este repositorio
-
-| Incluido | No incluido en Git |
-| --- | --- |
-| Código Python de honeyfiles y timeline forense | Instalador `.exe` / ZIP de entrega |
-| `requirements.txt` y pruebas de laboratorio | `.env`, claves, certificados, `.venv` |
-| Documentación de producto y validación 2.16.2.2 | Stack C2 productivo, secretos de operación |
-
----
-
-## Licencia
-
-MIT. Ver [LICENSE](LICENSE).
+1. Clona el repositorio:
+   ```bash
+   git clone [https://github.com/Sandropereiraros/MutanShield-SecurityTool.git](https://github.com/Sandropereiraros/MutanShield-SecurityTool.git)
+   cd MutanShield-SecurityTool
